@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>SECURE.DEV | Empowering Secure Engineering</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "secondary-container": "#00a572",
+                    "inverse-on-surface": "#233144",
+                    "on-primary": "#003640",
+                    "surface": "#051426",
+                    "on-surface": "#d5e3fd",
+                    "on-surface-variant": "#bcc9cd",
+                    "tertiary-fixed": "#dae2fd",
+                    "secondary-fixed-dim": "#4edea3",
+                    "surface-bright": "#2c3a4e",
+                    "secondary-fixed": "#6ffbbe",
+                    "outline": "#869397",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#005236",
+                    "outline-variant": "#3d494c",
+                    "primary": "#4cd7f6",
+                    "on-secondary-container": "#00311f",
+                    "surface-variant": "#273649",
+                    "secondary": "#4edea3",
+                    "primary-container": "#06b6d4",
+                    "on-secondary": "#003824",
+                    "surface-tint": "#4cd7f6",
+                    "surface-container-highest": "#273649",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed-dim": "#4cd7f6",
+                    "primary-fixed": "#acedff",
+                    "inverse-surface": "#d5e3fd",
+                    "on-background": "#d5e3fd",
+                    "on-primary-container": "#00424f",
+                    "on-tertiary-container": "#343c50",
+                    "on-primary-fixed-variant": "#004e5c",
+                    "tertiary": "#bec6e0",
+                    "inverse-primary": "#00687a",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#051426",
+                    "tertiary-container": "#9ea6bf",
+                    "surface-container-high": "#1c2b3e",
+                    "background": "#051426",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "surface-container": "#122033",
+                    "on-tertiary": "#283044",
+                    "surface-container-lowest": "#010f21",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#0d1c2f",
+                    "on-primary-fixed": "#001f26"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+                },
+                "spacing": {
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "stack-sm": "8px",
+                    "stack-md": "16px",
+                    "section-gap": "80px",
+                    "stack-lg": "32px"
+                },
+                "fontFamily": {
+                    "code-sm": ["JetBrains Mono"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"]
+                },
+                "fontSize": {
+                    "code-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                    "headline-md": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+                    "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                    "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                    "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                    "label-caps": ["12px", { "lineHeight": "16px", "fontWeight": "600" }]
+                }
+            },
+        },
+    }
+    </script>
+    <style>
+    body {
+        background-color: #051426;
+        color: #d5e3fd;
+        overflow-x: hidden;
+    }
+
+    .grid-bg {
+        background-image:
+            linear-gradient(to right, rgba(76, 215, 246, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(76, 215, 246, 0.03) 1px, transparent 1px);
+        background-size: 40px 40px;
+    }
+
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL'0, 'wght'400, 'GRAD'0, 'opsz'24;
+        vertical-align: middle;
+    }
+
+    .glow-hover:hover {
+        box-shadow: 0 0 15px rgba(76, 215, 246, 0.3);
+    }
+
+    .glass-card {
+        background: rgba(18, 32, 51, 0.6);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(134, 147, 151, 0.2);
+    }
+
+    .nav-link-active {
+        color: #4cd7f6;
+        border-bottom: 2px solid #4cd7f6;
+        padding-bottom: 4px;
+    }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md selection:bg-primary/30 selection:text-primary-fixed">
+    <!-- 1. Persistent Top Navigation Bar -->
+    <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-lg border-b border-outline-variant/20" id="navbar">
+        <nav class="flex justify-between items-center max-w-container-max mx-auto px-gutter py-4">
+            <div class="flex items-center gap-2 font-headline-md text-2xl font-bold tracking-tighter text-primary">
+                <span class="material-symbols-outlined text-3xl">shield_lock</span>
+                SECURE.DEV
+            </div>
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-stack-lg">
+                <a class="nav-link font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1" href="#home">Home</a>
+                <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#Introduction">Intro</a>
+                <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#featured">Featured</a>
+                <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#categories-section">Categories</a>
+                <a class="nav-link font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#resources">Resources</a>
+            </div>
+            <div class="flex items-center gap-stack-md">
+                <div class="hidden sm:flex items-center gap-4 mr-4 text-on-surface-variant">
+                    <span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">terminal</span>
+                    <span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors">token</span>
+                </div>
+                <button class="bg-primary-container text-on-primary-container px-6 py-2.5 font-label-caps rounded-lg glow-hover transition-all active:scale-95 text-sm font-bold">
+                    SIGN IN
+                </button>
+            </div>
+        </nav>
+    </header>
+    <main class="grid-bg">
+        <!-- 2. High-Impact Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center items-center pt-24 px-gutter text-center relative overflow-hidden" id="home">
+            <div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none"></div>
+            <div class="max-w-4xl relative z-10">
+                <div class="inline-flex items-center gap-2 bg-surface-container-high px-4 py-1.5 rounded-full border border-outline-variant/30 mb-8">
+                    <span class="flex h-2 w-2 rounded-full bg-secondary animate-pulse"></span>
+                    <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">Security Operations Center Live</span>
+                </div>
+                <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-stack-md leading-[1.1] tracking-tight">
+                    Master Web Security<br><span class="text-primary">At The Speed Of Code</span>
+                </h1>
+                <p class="font-body-md text-lg text-on-surface-variant max-w-2xl mx-auto mb-stack-lg leading-relaxed">
+                    Advanced technical guides and defensive architectures designed for modern engineers. Learn to mitigate vulnerabilities before they reach production.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="w-full sm:w-auto bg-primary text-on-primary px-10 py-4 font-label-caps rounded-lg text-sm font-bold glow-hover transition-all flex items-center justify-center gap-2">
+                        GET STARTED <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </button>
+                    <button class="w-full sm:w-auto border border-outline text-on-surface px-10 py-4 font-label-caps rounded-lg text-sm font-bold hover:bg-surface-variant/50 transition-all">
+                        DOCUMENTATION
+                    </button>
+                </div>
+            </div>
+            <!-- Terminal-Style Visual -->
+            <div class="mt-section-gap w-full max-w-5xl bg-transparent overflow-hidden">
+                <div class="p-6 font-code-sm text-sm text-secondary min-h-[200px] text-left bg-surface-container-lowest/30 rounded-xl border border-outline-variant/20 shadow-[0_20px_50px_-20px_rgba(76,215,246,0.1)]">
+                    <div class="flex gap-3 mb-2">
+                        <span class="text-primary">➔</span>
+                        <span class="text-on-surface">~</span>
+                        <span class="text-primary-container">npx secure-dev scan --vulnerabilities --production</span>
+                    </div>
+                    <p class="text-primary-container mb-2 animate-pulse">[SCANNING] Checking OWASP Top 10 compliance...</p>
+                    <div class="space-y-1 mb-4">
+                        <p class="opacity-70"><span class="text-secondary">✓</span> SQL Injection: Protected</p>
+                        <p class="opacity-70"><span class="text-secondary">✓</span> Broken Authentication: Hardened</p>
+                        <p class="opacity-70"><span class="text-secondary">✓</span> XSS Protection: Implemented</p>
+                        <p class="opacity-70"><span class="text-error">!</span> CSRF Warning: Token rotation recommended</p>
+                    </div>
+                    <p class="text-secondary-fixed">&gt;&gt; Analysis complete. Security posture: EXCELLENT.</p>
+                    <div class="flex gap-3 mt-4">
+                        <span class="text-primary">➔</span>
+                        <span class="text-on-surface">~</span>
+                        <span class="w-2 h-5 bg-primary animate-pulse inline-block align-middle"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Intro Section -->
+        <section class="py-section-gap px-gutter max-w-container-max mx-auto border-t border-outline-variant/20" id="Introduction">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="font-label-caps text-primary mb-4 block tracking-[0.3em] text-xs">FOUNDATIONS</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-md leading-snug">Engineering Secure Foundations</h2>
+                    <p class="font-body-md text-lg text-on-surface-variant mb-8 leading-relaxed">
+                        In an era where data breaches cost billions and erode user trust, secure coding is no longer an optional skill—it's a fundamental requirement. Secure.Dev bridges the gap between traditional development and offensive security mindset.
+                    </p>
+                    <div class="grid gap-6">
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-on-surface mb-1">Defensive Architecture</h4>
+                                <p class="text-on-surface-variant text-sm">Learn to design systems that are inherently resilient to common attack vectors from the ground up.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">code</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-on-surface mb-1">Vulnerability Research</h4>
+                                <p class="text-on-surface-variant text-sm">Understand how attackers think to better protect your production environments through proactive research.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -inset-4 bg-primary/10 blur-2xl rounded-full opacity-50"></div>
+                    <img alt="Secure cloud infrastructure digital illustration" class="relative rounded-2xl border border-outline-variant/40 shadow-2xl transition-all duration-700 w-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcd_fe0GEpgICcLaZTAr2m7jQe8GTw1s1mKMXJH7qS81Nc5WAnDH3M44vfp6Tcizb_U4OKhcu4gBrq7Arpg5kzLQPAtXbShasv_SelZuOodBeRlhCaI_qktYikxVB3hIYP_UyAHVPPQZDWXDzrGJwTbXrIvHrx8-BOSFQIRzJLrx3CDA39OeLFMAf2q9lDvWsr82owLDRktLTwod32OjBO6i8wG6856ivfhblZ-9noLlN0oq1vzQCQjBr2gyjxUl_yVgPO_wrYTt-w">
+                </div>
+            </div>
+        </section>
+        <!-- 3. Browse by Category Section -->
+        <section class="py-section-gap px-gutter max-w-container-max mx-auto" id="featured">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div class="max-w-xl">
+                    <span class="font-label-caps text-primary mb-4 block tracking-[0.3em] text-xs">CURATED KNOWLEDGE</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Browse by Category</h2>
+                    <p class="font-body-md text-on-surface-variant">
+                        Core domains of cybersecurity curated for software engineers. Start your specialization journey with our primary technical modules.
+                    </p>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <button class="p-3 border border-outline-variant rounded-lg hover:border-primary hover:text-primary transition-all active:scale-95"><span class="material-symbols-outlined">chevron_left</span></button>
+                    <button class="p-3 border border-outline-variant rounded-lg hover:border-primary hover:text-primary transition-all active:scale-95"><span class="material-symbols-outlined">chevron_right</span></button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- OWASP Top 10 -->
+                <div class="glass-card p-8 flex flex-col group hover:-translate-y-2 hover:border-primary/40 transition-all duration-300">
+                    <div class="mb-6 w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">list_alt</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">OWASP Top 10</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant mb-8 flex-grow leading-relaxed">Comprehensive guides on the most critical web application security risks and mitigation strategies for 2024.</p>
+                    <button class="font-label-caps text-[11px] tracking-widest text-primary border border-primary/30 py-3 w-full rounded-md hover:bg-primary hover:text-on-primary transition-all font-bold">READ MORE</button>
+                </div>
+                <!-- Authentication -->
+                <div class="glass-card p-8 flex flex-col group hover:-translate-y-2 hover:border-primary/40 transition-all duration-300">
+                    <div class="mb-6 w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">passkey</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">Authentication</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant mb-8 flex-grow leading-relaxed">Modern protocols for identity management including OAuth2.1, OIDC, and passwordless implementation.</p>
+                    <button class="font-label-caps text-[11px] tracking-widest text-primary border border-primary/30 py-3 w-full rounded-md hover:bg-primary hover:text-on-primary transition-all font-bold">READ MORE</button>
+                </div>
+                <!-- Data Encryption -->
+                <div class="glass-card p-8 flex flex-col group hover:-translate-y-2 hover:border-primary/40 transition-all duration-300">
+                    <div class="mb-6 w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">lock</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">Data Encryption</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant mb-8 flex-grow leading-relaxed">Best practices for at-rest and in-transit encryption using industry-standard cryptographic primitives.</p>
+                    <button class="font-label-caps text-[11px] tracking-widest text-primary border border-primary/30 py-3 w-full rounded-md hover:bg-primary hover:text-on-primary transition-all font-bold">READ MORE</button>
+                </div>
+                <!-- API Security -->
+                <div class="glass-card p-8 flex flex-col group hover:-translate-y-2 hover:border-primary/40 transition-all duration-300">
+                    <div class="mb-6 w-12 h-12 bg-surface-container flex items-center justify-center rounded-lg text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">api</span>
+                    </div>
+                    <h3 class="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">API Security</h3>
+                    <p class="font-body-md text-sm text-on-surface-variant mb-8 flex-grow leading-relaxed">Securing headless applications and microservices against BOLA, rate limiting issues, and exposure.</p>
+                    <button class="font-label-caps text-[11px] tracking-widest text-primary border border-primary/30 py-3 w-full rounded-md hover:bg-primary hover:text-on-primary transition-all font-bold">READ MORE</button>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Section (Extended Grid) -->
+        <section class="py-section-gap px-gutter max-w-container-max mx-auto bg-surface-container-lowest/50" id="categories-section">
+            <div class="text-center mb-12">
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">Extended Resource Library</h2>
+                <div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Cloud Hardening</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">DevOps • AWS/Azure</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Network Defense</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">Firewalls • Zero Trust</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Incident Response</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">Logging • Forensics</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Mobile App Sec</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">iOS • Android Hardening</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Supply Chain</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">Dependency • SBOM</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+                <div class="bg-surface-container p-6 border-l-4 border-secondary flex justify-between items-center group cursor-pointer hover:bg-surface-container-high hover:border-primary transition-all">
+                    <div>
+                        <h4 class="font-headline-md text-lg mb-1 group-hover:text-primary transition-colors">Red Teaming</h4>
+                        <span class="font-code-sm text-xs text-on-surface-variant uppercase tracking-widest">Exploitation • Pentesting</span>
+                    </div>
+                    <button class="material-symbols-outlined text-secondary group-hover:text-primary group-hover:translate-x-1 transition-all">open_in_new</button>
+                </div>
+            </div>
+        </section>
+        <!-- 4. About Section / Mission & Contact Details -->
+        <section class="py-section-gap px-gutter max-w-container-max mx-auto" id="resources">
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Map/Visual Column -->
+                <div class="lg:col-span-7 h-[450px] rounded-2xl overflow-hidden border border-outline-variant/30 relative group shadow-2xl">
+                    <img alt="Cybersecurity Command Center Map" class="w-full h-full object-cover grayscale brightness-50 group-hover:scale-105 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQlCoXWL0-uZVzWrDxSK2SfirmBgemH4VEXdsCi-5B6EPGxM06C1xRufkDn4LuG0i-DkZ7UyMx69IEoGQnVQpjn3dhPc7po357ZGVFBsB3L5ffPXheROkBbJCEdFq0-53WLZCIkOdYfszjL6W5wBGM_EkrTx-i0QaA-fwl0u1TGQb22jcIMlo73KgLutIx5h11I3W3qXjsqizl2NXzruq80WCzXiCiaCOGmrYGMpWeDmALAOSNPrM4Al_8IpNq8-QIBFw5NQ3eokBu">
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent opacity-80"></div>
+                    <div class="absolute bottom-8 left-8 flex items-center gap-4 bg-surface/90 backdrop-blur-md px-6 py-3 rounded-xl border border-primary/20">
+                        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                        </div>
+                        <div>
+                            <p class="font-label-caps text-primary text-xs tracking-widest">GLOBAL HEADQUARTERS</p>
+                            <p class="text-sm font-semibold">Tech Corridor, San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Mission Column -->
+                <div class="lg:col-span-5 flex flex-col justify-between glass-card p-10 rounded-2xl border-primary/10" id="about">
+                    <div id="mission">
+                        <span class="font-label-caps text-primary mb-3 block tracking-[0.2em] text-xs">OUR MISSION</span>
+                        <h2 class="font-headline-md text-3xl text-on-surface mb-6 leading-tight">Empowering Secure Engineers</h2>
+                        <p class="font-body-md text-on-surface-variant leading-relaxed text-lg">
+                            Our mission is to empower developers to build a safer internet for everyone through expert-led security education. We believe that security is a collective responsibility that starts at the first line of code.
+                        </p>
+                    </div>
+                    <div class="space-y-6 pt-10 border-t border-outline-variant/20 mt-10">
+                        <div class="flex items-center gap-5 group cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                                <span class="material-symbols-outlined text-primary">mail</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-on-surface-variant font-label-caps tracking-widest mb-0.5">DIRECT EMAIL</p>
+                                <span class="font-code-sm text-on-surface group-hover:text-primary transition-colors">hello@secure.dev</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-5 group cursor-pointer">
+                            <div class="w-12 h-12 rounded-xl bg-surface-variant flex items-center justify-center group-hover:bg-secondary/20 transition-colors">
+                                <span class="material-symbols-outlined text-secondary">call</span>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-on-surface-variant font-label-caps tracking-widest mb-0.5">SUPPORT LINE</p>
+                                <span class="font-code-sm text-on-surface group-hover:text-secondary transition-colors">123-456-7890</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="w-full mt-section-gap bg-surface-container-lowest border-t border-outline-variant/30 relative">
+        <div class="max-w-container-max mx-auto px-gutter py-16 flex flex-col items-center gap-stack-lg">
+            <div class="flex items-center gap-3 font-headline-md text-3xl font-bold tracking-tighter text-primary">
+                <span class="material-symbols-outlined text-4xl">shield_lock</span>
+                SECURE.DEV
+            </div>
+            <div class="flex flex-wrap justify-center gap-x-12 gap-y-4">
+                <a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Documentation</a>
+                <a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security Policy</a>
+                <a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Support</a>
+                <a class="font-body-md text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Privacy</a>
+            </div>
+            <div class="w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-outline-variant/30 to-transparent"></div>
+            <p class="font-body-md text-sm text-on-surface-variant text-center max-w-xl opacity-70">
+                © 2024 SECURE.DEV - Securing the internet for everyone. Built for developers by developers.
+            </p>
+            <div class="flex gap-8">
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all hover:scale-110">terminal</span>
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-all hover:scale-110">shield_with_heart</span>
+                <span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-all hover:scale-110">token</span>
+            </div>
+        </div>
+    </footer>
+    <script>
+    // Navbar scroll interaction
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('py-2', 'shadow-2xl', 'border-primary/10');
+            navbar.classList.remove('py-4');
+        } else {
+            navbar.classList.add('py-4');
+            navbar.classList.remove('py-2', 'shadow-2xl', 'border-primary/10');
+        }
+
+        // Active link update based on section
+        const sections = ['home', 'Introduction', 'featured', 'categories-section', 'resources'];
+        let current = '';
+
+        sections.forEach(section => {
+            const element = document.getElementById(section);
+            if (element) {
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 100) current = section;
+            }
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+            link.classList.add('text-on-surface-variant');
+            if (link.getAttribute('href').substring(1) === current) {
+                link.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.remove('text-on-surface-variant');
+            }
+        });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const headerOffset = 80;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+    </script>
+</body>
+
+</html>

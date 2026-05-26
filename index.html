@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>SECURE.DEV | Empowering Secure Engineering</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts + Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <!-- Page styles -->
+    <link href="index.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- 1. Persistent Top Navigation Bar -->
+    <header class="fixed-top" id="navbar">
+        <nav class="navbar navbar-expand-md py-3">
+            <div class="container container-max">
+                <a class="navbar-brand brand d-flex align-items-center gap-2 fs-3" href="#home">
+                    <span class="material-symbols-outlined fs-2">shield_lock</span>
+                    SECURE.DEV
+                </a>
+                <button class="navbar-toggler border-0 text-primary-c" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                    <div class="d-flex flex-column flex-md-row align-items-md-center gap-4 me-md-4 my-3 my-md-0">
+                        <a class="nav-link-caps active" href="#home">Home</a>
+                        <a class="nav-link-caps" href="#Introduction">Intro</a>
+                        <a class="nav-link-caps" href="#featured">Featured</a>
+                        <a class="nav-link-caps" href="#categories-section">Categories</a>
+                        <a class="nav-link-caps" href="#resources">Resources</a>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="material-symbols-outlined nav-icon d-none d-sm-inline">terminal</span>
+                        <span class="material-symbols-outlined nav-icon d-none d-sm-inline">token</span>
+                        <button class="btn btn-container-c px-4 py-2 label-caps">SIGN IN</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main class="grid-bg">
+        <!-- 2. High-Impact Hero Section -->
+        <section class="min-vh-100 d-flex flex-column justify-content-center align-items-center text-center position-relative overflow-hidden px-3 hero-section" id="home">
+            <div class="hero-overlay"></div>
+            <div class="position-relative hero-content">
+                <div class="d-inline-flex align-items-center gap-2 badge-pill px-3 py-2 mb-4">
+                    <span class="rounded-circle pulse-dot status-dot"></span>
+                    <span class="label-caps text-secondary-c text-uppercase status-text">New · 2025 OWASP Top 10 guide</span>
+                </div>
+                <h1 class="headline-lg text-on-surface mb-3 display-3 fw-bold">
+                    Master Web Security<br><span class="text-primary-c">At The Speed Of Code</span>
+                </h1>
+                <p class="fs-5 text-on-surface-variant mx-auto mb-4 hero-lead">
+                    Advanced technical guides and defensive architectures designed for modern engineers. Learn to mitigate vulnerabilities before they reach production.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
+                    <button class="btn btn-primary-c px-5 py-3 d-flex align-items-center justify-content-center gap-2 w-100 w-sm-auto">
+                        GET STARTED <span class="material-symbols-outlined fs-6">arrow_forward</span>
+                    </button>
+                    <button class="btn btn-outline-c px-5 py-3 w-100 w-sm-auto">DOCUMENTATION</button>
+                </div>
+                <!-- Search -->
+                <form class="hero-search mx-auto mt-4" role="search" onsubmit="return false;">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text search-affix">
+                            <span class="material-symbols-outlined">search</span>
+                        </span>
+                        <input type="search" class="form-control search-input" placeholder="Search guides — try “CSRF”, “JWT”, “XSS”, “CSP”…" aria-label="Search security guides">
+                        <button class="btn btn-primary-c px-4" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+            <!-- Vulnerable-vs-Secure Code Comparison -->
+            <div class="w-100 mx-auto terminal-wrap">
+                <div class="row g-3 g-md-4 text-start">
+                    <!-- Vulnerable -->
+                    <div class="col-12 col-md-6">
+                        <div class="terminal p-4 h-100">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined icon-fill text-error-c">dangerous</span>
+                                <span class="label-caps text-error-c text-uppercase">Vulnerable &bull; SQL Injection</span>
+                            </div>
+<pre class="code-block mb-0"><code><span class="kw">const</span> q = <span class="str">`SELECT * FROM users
+  WHERE email = '${email}'`</span>;
+db.query(q);
+<span class="cm-bad">// email: ' OR 1=1 --  &rarr; dumps every row</span></code></pre>
+                        </div>
+                    </div>
+                    <!-- Secure -->
+                    <div class="col-12 col-md-6">
+                        <div class="terminal p-4 h-100">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="material-symbols-outlined icon-fill text-secondary-c">verified_user</span>
+                                <span class="label-caps text-secondary-c text-uppercase">Secure &bull; Parameterized</span>
+                            </div>
+<pre class="code-block mb-0"><code><span class="kw">const</span> q = <span class="str">`SELECT * FROM users
+  WHERE email = ?`</span>;
+db.query(q, [email]);
+<span class="cm-good">// value is bound, never parsed as SQL</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Intro Section -->
+        <section class="section-gap divider-top" id="Introduction">
+            <div class="container container-max">
+                <div class="row g-4 g-lg-5 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="label-caps text-primary-c d-block mb-3 eyebrow">FOUNDATIONS</span>
+                        <h2 class="text-on-surface mb-3 fw-semibold headline-md">Engineering Secure Foundations</h2>
+                        <p class="fs-5 text-on-surface-variant mb-4">
+                            In an era where data breaches cost billions and erode user trust, secure coding is no longer an optional skill—it's a fundamental requirement. Secure.Dev bridges the gap between traditional development and offensive security mindset.
+                        </p>
+                        <div class="d-grid gap-3">
+                            <div class="feature-row d-flex align-items-start gap-3 p-3">
+                                <div class="d-flex align-items-center justify-content-center flex-shrink-0 feature-icon feature-icon-secondary">
+                                    <span class="material-symbols-outlined icon-fill text-secondary-c">verified_user</span>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-on-surface mb-1 fs-6">Defensive Architecture</h4>
+                                    <p class="text-on-surface-variant small mb-0">Learn to design systems that are inherently resilient to common attack vectors from the ground up.</p>
+                                </div>
+                            </div>
+                            <div class="feature-row d-flex align-items-start gap-3 p-3">
+                                <div class="d-flex align-items-center justify-content-center flex-shrink-0 feature-icon feature-icon-primary">
+                                    <span class="material-symbols-outlined icon-fill text-primary-c">code</span>
+                                </div>
+                                <div>
+                                    <h4 class="fw-bold text-on-surface mb-1 fs-6">Vulnerability Research</h4>
+                                    <p class="text-on-surface-variant small mb-0">Understand how attackers think to better protect your production environments through proactive research.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="position-relative">
+                            <img alt="Secure cloud infrastructure digital illustration" class="img-fluid rounded-4 shadow-lg w-100 intro-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcd_fe0GEpgICcLaZTAr2m7jQe8GTw1s1mKMXJH7qS81Nc5WAnDH3M44vfp6Tcizb_U4OKhcu4gBrq7Arpg5kzLQPAtXbShasv_SelZuOodBeRlhCaI_qktYikxVB3hIYP_UyAHVPPQZDWXDzrGJwTbXrIvHrx8-BOSFQIRzJLrx3CDA39OeLFMAf2q9lDvWsr82owLDRktLTwod32OjBO6i8wG6856ivfhblZ-9noLlN0oq1vzQCQjBr2gyjxUl_yVgPO_wrYTt-w">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 3. Browse by Category Section -->
+        <section class="section-gap" id="featured">
+            <div class="container container-max">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5">
+                    <div class="section-head">
+                        <span class="label-caps text-primary-c d-block mb-3 eyebrow">CURATED KNOWLEDGE</span>
+                        <h2 class="text-on-surface mb-2 fw-semibold headline-md">Browse by Category</h2>
+                        <p class="text-on-surface-variant mb-0">
+                            Core domains of cybersecurity curated for software engineers. Start your specialization journey with our primary technical modules.
+                        </p>
+                    </div>
+                    <div class="d-none d-md-flex gap-2 mt-3 mt-md-0">
+                        <button class="btn btn-outline-c p-2"><span class="material-symbols-outlined">chevron_left</span></button>
+                        <button class="btn btn-outline-c p-2"><span class="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <!-- OWASP Top 10 -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="glass-card category-card p-4 h-100 d-flex flex-column">
+                            <div class="icon-box cat-icon mb-4">
+                                <span class="material-symbols-outlined icon-fill fs-3">list_alt</span>
+                            </div>
+                            <h3 class="fs-5 text-on-surface mb-3">OWASP Top 10</h3>
+                            <p class="small text-on-surface-variant mb-4 flex-grow-1">Comprehensive guides on the most critical web application security risks and mitigation strategies for 2024.</p>
+                            <button class="btn-read-more">READ MORE</button>
+                        </div>
+                    </div>
+                    <!-- Authentication -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="glass-card category-card p-4 h-100 d-flex flex-column">
+                            <div class="icon-box cat-icon mb-4">
+                                <span class="material-symbols-outlined icon-fill fs-3">passkey</span>
+                            </div>
+                            <h3 class="fs-5 text-on-surface mb-3">Authentication</h3>
+                            <p class="small text-on-surface-variant mb-4 flex-grow-1">Modern protocols for identity management including OAuth2.1, OIDC, and passwordless implementation.</p>
+                            <button class="btn-read-more">READ MORE</button>
+                        </div>
+                    </div>
+                    <!-- Data Encryption -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="glass-card category-card p-4 h-100 d-flex flex-column">
+                            <div class="icon-box cat-icon mb-4">
+                                <span class="material-symbols-outlined icon-fill fs-3">lock</span>
+                            </div>
+                            <h3 class="fs-5 text-on-surface mb-3">Data Encryption</h3>
+                            <p class="small text-on-surface-variant mb-4 flex-grow-1">Best practices for at-rest and in-transit encryption using industry-standard cryptographic primitives.</p>
+                            <button class="btn-read-more">READ MORE</button>
+                        </div>
+                    </div>
+                    <!-- API Security -->
+                    <div class="col-12 col-sm-6 col-lg-3">
+                        <div class="glass-card category-card p-4 h-100 d-flex flex-column">
+                            <div class="icon-box cat-icon mb-4">
+                                <span class="material-symbols-outlined icon-fill fs-3">api</span>
+                            </div>
+                            <h3 class="fs-5 text-on-surface mb-3">API Security</h3>
+                            <p class="small text-on-surface-variant mb-4 flex-grow-1">Securing headless applications and microservices against BOLA, rate limiting issues, and exposure.</p>
+                            <button class="btn-read-more">READ MORE</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Categories Section (Extended Grid) -->
+        <section class="section-gap bg-surface-container-lowest" id="categories-section">
+            <div class="container container-max">
+                <div class="text-center mb-5">
+                    <h2 class="text-on-surface mb-4 fw-semibold headline-md">Extended Resource Library</h2>
+                    <div class="mx-auto rounded-pill heading-underline"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Cloud Hardening</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">DevOps &bull; AWS/Azure</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Network Defense</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">Firewalls &bull; Zero Trust</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Incident Response</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">Logging &bull; Forensics</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Mobile App Sec</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">iOS &bull; Android Hardening</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Supply Chain</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">Dependency &bull; SBOM</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="resource-item p-3 d-flex justify-content-between align-items-center h-100">
+                            <div>
+                                <h4 class="fs-5 mb-1 text-on-surface">Red Teaming</h4>
+                                <span class="font-mono text-on-surface-variant text-uppercase resource-tag">Exploitation &bull; Pentesting</span>
+                            </div>
+                            <span class="material-symbols-outlined open-icon">open_in_new</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- 4. About Section / Mission & Contact Details -->
+        <section class="section-gap" id="resources">
+            <div class="container container-max">
+                <div class="row g-4 align-items-stretch">
+                    <!-- Newsletter Signup Column -->
+                    <div class="col-lg-7">
+                        <div class="glass-card newsletter-card position-relative overflow-hidden h-100 d-flex flex-column justify-content-center p-4 p-md-5">
+                            <span class="material-symbols-outlined newsletter-bg-icon">mark_email_unread</span>
+                            <span class="label-caps text-primary-c d-block mb-3 ls-wide">STAY SHARP</span>
+                            <h2 class="headline-md text-on-surface mb-3">New threats every week.<br>Get them in your inbox.</h2>
+                            <p class="fs-5 text-on-surface-variant mb-4 newsletter-lead">
+                                Join 10,000+ engineers getting a weekly briefing on fresh CVEs, exploit write-ups, and practical fixes — no fluff, just what you need to ship secure code.
+                            </p>
+                            <form class="newsletter-form" onsubmit="return false;">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text search-affix">
+                                        <span class="material-symbols-outlined">mail</span>
+                                    </span>
+                                    <input type="email" class="form-control search-input" placeholder="you@company.com" aria-label="Email address" required>
+                                    <button class="btn btn-primary-c px-4" type="submit">Subscribe</button>
+                                </div>
+                                <p class="small text-on-surface-variant mt-3 mb-0 opacity-75">
+                                    <span class="material-symbols-outlined fs-6 align-middle">lock</span>
+                                    No spam. Unsubscribe in one click.
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Mission Column -->
+                    <div class="col-lg-5" id="about">
+                        <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between mission-card">
+                            <div id="mission">
+                                <span class="label-caps text-primary-c d-block mb-3 ls-wide">OUR MISSION</span>
+                                <h2 class="fs-2 text-on-surface mb-4">Empowering Secure Engineers</h2>
+                                <p class="fs-5 text-on-surface-variant">
+                                    Our mission is to empower developers to build a safer internet for everyone through expert-led security education. We believe that security is a collective responsibility that starts at the first line of code.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 contact-divider">
+                                <div class="d-flex align-items-center gap-3 mb-4">
+                                    <div class="bg-surface-variant d-flex align-items-center justify-content-center contact-icon">
+                                        <span class="material-symbols-outlined text-primary-c">mail</span>
+                                    </div>
+                                    <div>
+                                        <p class="label-caps text-on-surface-variant mb-1 label-caps-sm">DIRECT EMAIL</p>
+                                        <span class="font-mono text-on-surface">hello@secure.dev</span>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="bg-surface-variant d-flex align-items-center justify-content-center contact-icon">
+                                        <span class="material-symbols-outlined text-secondary-c">call</span>
+                                    </div>
+                                    <div>
+                                        <p class="label-caps text-on-surface-variant mb-1 label-caps-sm">SUPPORT LINE</p>
+                                        <span class="font-mono text-on-surface">123-456-7890</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container container-max py-5 d-flex flex-column align-items-center gap-4">
+            <div class="brand d-flex align-items-center gap-3 fs-2">
+                <span class="material-symbols-outlined footer-brand-icon">shield_lock</span>
+                SECURE.DEV
+            </div>
+            <div class="d-flex flex-wrap justify-content-center footer-links">
+                <a class="footer-link" href="#">Documentation</a>
+                <a class="footer-link" href="#">Security Policy</a>
+                <a class="footer-link" href="#">Contact Support</a>
+                <a class="footer-link" href="#">Privacy Privacy</a>
+            </div>
+            <div class="w-100 footer-divider"></div>
+            <p class="small text-on-surface-variant text-center mx-auto opacity-75 footer-copy">
+                © 2024 SECURE.DEV - Securing the internet for everyone. Built for developers by developers.
+            </p>
+            <div class="d-flex gap-4">
+                <span class="material-symbols-outlined nav-icon">terminal</span>
+                <span class="material-symbols-outlined nav-icon">shield_with_heart</span>
+                <span class="material-symbols-outlined nav-icon">token</span>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    // Navbar scroll interaction + active link highlighting
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.querySelector('.navbar').classList.remove('py-3');
+            navbar.querySelector('.navbar').classList.add('py-1');
+            navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.4)';
+        } else {
+            navbar.querySelector('.navbar').classList.add('py-3');
+            navbar.querySelector('.navbar').classList.remove('py-1');
+            navbar.style.boxShadow = 'none';
+        }
+
+        const sections = ['home', 'Introduction', 'featured', 'categories-section', 'resources'];
+        let current = '';
+        sections.forEach(section => {
+            const element = document.getElementById(section);
+            if (element) {
+                const rect = element.getBoundingClientRect();
+                if (rect.top <= 100) current = section;
+            }
+        });
+        document.querySelectorAll('.nav-link-caps').forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').substring(1) === current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                const offsetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+            }
+        });
+    });
+    </script>
+</body>
+
+</html>
