@@ -28,9 +28,9 @@
                 <div class="collapse navbar-collapse justify-content-end" id="mainNav">
                     <div class="d-flex flex-column flex-md-row align-items-md-center gap-4 me-md-4 my-3 my-md-0">
                         <a class="nav-link-caps active" href="#home">Home</a>
-                        <a class="nav-link-caps" href="#Introduction">Intro</a>
+                        <a class="nav-link-caps" href="#introduction">Intro</a>
                         <a class="nav-link-caps" href="#featured">Featured</a>
-                        <a class="nav-link-caps" href="#categories-section">Categories</a>
+                        <a class="nav-link-caps" href="#categories">Categories</a>
                         <a class="nav-link-caps" href="#resources">Resources</a>
                     </div>
                     <div class="d-flex align-items-center gap-3">
@@ -107,7 +107,7 @@ db.query(q, [email]);
             </div>
         </section>
         <!-- Intro Section -->
-        <section class="section-gap divider-top" id="Introduction">
+        <section class="section-gap divider-top" id="introduction">
             <div class="container container-max">
                 <div class="row g-4 g-lg-5 align-items-center">
                     <div class="col-lg-6">
@@ -210,7 +210,7 @@ db.query(q, [email]);
             </div>
         </section>
         <!-- Categories Section (Extended Grid) -->
-        <section class="section-gap bg-surface-container-lowest" id="categories-section">
+        <section class="section-gap bg-surface-container-lowest" id="categories">
             <div class="container container-max">
                 <div class="text-center mb-5">
                     <h2 class="text-on-surface mb-4 fw-semibold headline-md">Extended Resource Library</h2>
@@ -303,7 +303,7 @@ db.query(q, [email]);
                         </div>
                     </div>
                     <!-- Mission Column -->
-                    <div class="col-lg-5" id="about">
+                    <div class="col-lg-5" id="contact">
                         <div class="glass-card p-4 p-md-5 h-100 d-flex flex-column justify-content-between mission-card">
                             <div id="mission">
                                 <span class="label-caps text-primary-c d-block mb-3 ls-wide">OUR MISSION</span>
@@ -378,7 +378,7 @@ db.query(q, [email]);
             navbar.style.boxShadow = 'none';
         }
 
-        const sections = ['home', 'Introduction', 'featured', 'categories-section', 'resources'];
+        const sections = ['home', 'introduction', 'featured', 'categories', 'resources'];
         let current = '';
         sections.forEach(section => {
             const element = document.getElementById(section);
